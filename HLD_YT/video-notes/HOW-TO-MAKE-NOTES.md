@@ -7,7 +7,19 @@
 - A syllabus PDF from my spreadsheet. When I send a new row/link, make only the new one.
 - Several videos in parallel.
 
-## If `~/Downloads/NOTES/HLD/video-notes` exists (use it)
+## Where everything lives
+    ~/Downloads/NOTES/HLD/
+        00 - HLD Syllabus.pdf
+        L01 - <Title>.pdf ...     revision notes
+        Detailed/                 full notes
+        video-notes/              git repository: code, this file, .venv/, work/
+
+- All code and libraries stay inside `video-notes/`, in the same folder as the PDFs.
+  If you build the tool from scratch, create it there as a git repository
+  (ignore `.venv/`, `work/`, `notes/`, `__pycache__/`).
+- Do not push the repository anywhere unless I ask.
+
+## If `video-notes/` exists (use it)
 1. Add the link and status to `lectures.py` (strip `?si=` / `&pp=` from links).
 2. Run `./hld`. It builds only what is missing and refreshes the syllabus.
 3. Output: `~/Downloads/NOTES/HLD/` (revision) and `HLD/Detailed/` (full).
@@ -18,8 +30,13 @@
 Remove all downloaded videos, screenshots and other temporary files. Keep only the code,
 the libraries (`.venv/`), the small text caches in `work/` and the PDFs.
 `./hld` does this itself after a successful run. After `./vnotes` or the simple way,
-delete the downloads yourself. Keep everything inside this repository so that deleting
-the folder removes the tool.
+delete the downloads yourself. Also delete anything the work left outside the repository,
+such as `~/.cache/pip` or `~/.cache/huggingface`, after checking that nothing else of
+mine is in there.
+
+## Deleting the tool
+Deleting `video-notes/` removes the code, libraries and caches. The PDFs stay.
+Claude Code's own memory notes are separate, in `~/.claude/projects/-home-vs-Downloads/memory/`.
 
 If `.venv/` is missing: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`
 (without `ensurepip`, create it with `--without-pip` and install pip using get-pip.py).
