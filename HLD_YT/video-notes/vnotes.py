@@ -568,8 +568,10 @@ def render(notes, frames, duration, meta):
 
 
 def to_pdf(page, pdf):
+    mac = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
     chrome = next(filter(None, map(shutil.which, (
-        "google-chrome", "chromium", "chromium-browser"))), None)
+        "google-chrome", "chromium", "chromium-browser"))), None) or (
+        mac if Path(mac).is_file() else None)
     if not chrome:
         sys.exit(f"Chrome not found. Open {page} and print it to PDF yourself.")
     pdf.unlink(missing_ok=True)
