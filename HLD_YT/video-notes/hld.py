@@ -33,16 +33,17 @@ def syllabus():
         for num, mod, title, topics, status, link in LECTURES:
             if mod != number:
                 continue
-            pdf = OUT / f"{pdf_name(num, title)}.pdf"
             links = [f'<a href="{e(link)}">▶ Video</a>'] if link else ["Later"]
-            full = DETAILED / pdf.name
-            if pdf.is_file():
-                links.append(f'<a href="{pdf.as_uri()}">Revision</a>')
-            if full.is_file():
-                links.append(f'<a href="{full.as_uri()}">Detailed</a>')
+            if num is not None:
+                pdf = OUT / f"{pdf_name(num, title)}.pdf"
+                full = DETAILED / pdf.name
+                if pdf.is_file():
+                    links.append(f'<a href="{pdf.as_uri()}">Revision</a>')
+                if full.is_file():
+                    links.append(f'<a href="{full.as_uri()}">Detailed</a>')
             done = "done" if status == "Done" else "todo"
             parts.append(
-                f'<tr><td>L{num}</td><td><b>{e(title)}</b><div class="topics">{e(topics)}</div></td>'
+                f'<tr><td>{"–" if num is None else f"L{num}"}</td><td><b>{e(title)}</b><div class="topics">{e(topics)}</div></td>'
                 f'<td><span class="badge {done}">{e(status)}</span></td>'
                 f'<td>{"<br>".join(links)}</td><td>☐</td><td>☐</td><td>☐</td></tr>')
         parts.append("</table></div>")
@@ -108,8 +109,11 @@ def main():
     DETAILED.mkdir(parents=True, exist_ok=True)
     (vnotes.ROOT / "work").mkdir(exist_ok=True)
 
+    for l in LECTURES:
+        if l[5] and l[0] is None:
+            print(f"• Skipping '{l[2]}': give it a lecture number in lectures.py")
     todo = [] if args.syllabus else [
-        l for l in LECTURES if l[5] and (
+        l for l in LECTURES if l[5] and l[0] is not None and (
             l[0] in args.only if args.only
             else args.redo or missing(DETAILED, l) or missing(OUT, l))]
     print(f"• {len(todo)} lecture(s) to build")

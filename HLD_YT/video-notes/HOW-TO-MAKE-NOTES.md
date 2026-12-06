@@ -22,7 +22,8 @@
 ## If `video-notes/` exists (use it)
 1. Add the link and status to `lectures.py` (strip `?si=` / `&pp=` from links).
    Lecture numbers follow the YouTube release order ("Episode N" = LN), not the
-   spreadsheet. A lecture that is not released yet moves after the released ones.
+   spreadsheet. Numbers of unreleased lectures are placeholders. When I say a
+   lecture's number is not known yet (Protocols, for now), set it to None.
    If numbers change, rename the Detailed PDFs and rebuild the revision PDFs
    (their cover shows the number).
 2. Run `./hld`. It builds only what is missing and refreshes the syllabus.
