@@ -12,12 +12,14 @@
         00 - HLD Syllabus.pdf
         L01 - <Title>.pdf ...     revision notes
         Detailed/                 full notes
-        video-notes/              git repository: code, this file, .venv/, work/
+        video-notes/              code, this file, .venv/, work/
 
-- All code and libraries stay inside `video-notes/`, in the same folder as the PDFs.
-  If you build the tool from scratch, create it there as a git repository
-  (ignore `.venv/`, `work/`, `notes/`, `__pycache__/`).
-- Do not push the repository anywhere unless I ask.
+- All code and libraries stay inside `video-notes/`, in the same folder as the PDFs
+  (ignore `.venv/`, `work/`, `notes/`, `__pycache__/` in git).
+- The git repository is the folder above `HLD_YT/` (`SYSTEM DESIGN/`). It tracks the
+  code and the PDFs, and its remote is my private GitHub repo
+  `vedantsrivastava42/system-design` (SSH host `github-personal`).
+- Do not push unless I ask.
 
 ## If `video-notes/` exists (use it)
 1. Add the link and status to `lectures.py` (strip `?si=` / `&pp=` from links).
@@ -29,7 +31,7 @@
 2. Run `./hld`. It builds only what is missing and refreshes the syllabus.
 3. Output: `~/Downloads/NOTES/HLD/` (revision) and `HLD/Detailed/` (full).
 4. Look at a few rendered pages before reporting. Logs are in `work/`.
-5. Commit the change to `lectures.py` in this git repository.
+5. Commit `lectures.py` and the new PDFs in the `SYSTEM DESIGN/` repository.
 
 ## Always clean up afterwards
 Remove all downloaded videos, screenshots and other temporary files. Keep only the code,
