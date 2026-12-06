@@ -21,6 +21,10 @@
 
 ## If `video-notes/` exists (use it)
 1. Add the link and status to `lectures.py` (strip `?si=` / `&pp=` from links).
+   Lecture numbers follow the YouTube release order ("Episode N" = LN), not the
+   spreadsheet. A lecture that is not released yet moves after the released ones.
+   If numbers change, rename the Detailed PDFs and rebuild the revision PDFs
+   (their cover shows the number).
 2. Run `./hld`. It builds only what is missing and refreshes the syllabus.
 3. Output: `~/Downloads/NOTES/HLD/` (revision) and `HLD/Detailed/` (full).
 4. Look at a few rendered pages before reporting. Logs are in `work/`.

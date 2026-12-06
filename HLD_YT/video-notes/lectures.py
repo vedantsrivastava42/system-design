@@ -1,5 +1,7 @@
 # Paste new rows / links here, then run:  ./hld
 # Columns: lecture | module | title | topics | status | link
+# Lecture numbers follow the YouTube release order ("Episode N" = LN), not the
+# spreadsheet: a lecture that is not released yet moves after the released ones.
 MODULES = {
     1: "Foundations", 2: "Scaling the Application", 3: "Storing Data",
     4: "Making It Fast", 5: "How Systems Communicate",
@@ -12,17 +14,16 @@ Y = "https://youtu.be/"
 LECTURES = [
     (1, 1, "What is System Design?", "Definition, HLD vs LLD, functional vs non-functional requirements, the nine qualities (scalability, performance, availability, reliability, consistency, durability, security, cost, maintainability), why trade-offs are unavoidable", "Done", Y + "RNa0Lx4nu80"),
     (2, 1, "How an App Works Behind the Scenes", "Client and server, request and response, data centers, IP addresses, DNS, latency, CPU/RAM/disk (desk vs almirah), databases, APIs, static vs dynamic content", "Done", Y + "gjwDm_zgj04"),
-    (3, 1, "How Computers Talk: Protocols", "HTTP/HTTPS, methods, status codes, headers, cookies, TCP vs UDP, ports, TLS basics", "Not started", ""),
-    (4, 1, "Measuring and Estimating a System", "Latency vs throughput, bandwidth, QPS, percentiles (p50/p99), latency numbers every engineer should know, back-of-the-envelope estimation with a worked example", "Done", Y + "Dhkli6PCAs4"),
-    (5, 2, "The Story of an App Growing Up", "One server to full architecture: separate database, multiple servers, load balancer, cache, replicas, CDN, queue, sharding. A map of the course", "Done", Y + "Blzq5VqcsFI"),
-    (6, 2, "Scaling Servers and Load Balancers", "Vertical vs horizontal scaling, stateless vs stateful, sessions, Single Point of Failure, redundancy, load balancers (L4 vs L7, algorithms, health checks, sticky sessions, failover)", "Done", Y + "6JjFSJK0Y_w"),
-    (7, 3, "SQL vs NoSQL", "Tables, keys, joins, transactions, ACID, normalization vs denormalization, NoSQL types (key-value, document, wide-column, graph), BASE, how to choose", "Done", Y + "sgPK9u_Q9T4"),
-    (8, 3, "Indexing", "Full scan vs index, B-tree and LSM-tree intuition, primary/secondary/composite indexes, why indexes slow down writes", "Done", Y + "w5rvdOsvPV8"),
-    (9, 3, "Replication", "Leader-follower, sync vs async, replication lag, read-your-writes, failover, multi-leader and leaderless replication, quorums", "Done", Y + "sExuv_ZfNBA"),
-    # Link taken from the playlist; the sheet still says "Not started".
-    (10, 3, "Sharding and Consistent Hashing", "Vertical vs horizontal partitioning, shard keys, range vs hash sharding, hotspots and the celebrity problem, resharding, cross-shard queries, why hash % N breaks, hash ring, virtual nodes", "Not started", Y + "yA7WcTHnv3I"),
-    (11, 4, "Caching", "Cache hit/miss, where caches live, TTL, eviction (LRU, LFU), cache-aside, read-through, write-through, write-back, invalidation, thundering herd, cache penetration, hot keys, Redis vs Memcached", "Not started", ""),
-    (12, 4, "Object Storage and CDNs", "Why files don't belong in a database, blob storage (S3), metadata vs content, chunking, presigned URLs, how CDNs work, edge servers, push vs pull, edge invalidation, GeoDNS and Anycast", "Done", Y + "-7K7hHVNPMw"),
+    (3, 1, "Measuring and Estimating a System", "Latency vs throughput, bandwidth, QPS, percentiles (p50/p99), latency numbers every engineer should know, back-of-the-envelope estimation with a worked example", "Done", Y + "Dhkli6PCAs4"),
+    (4, 2, "The Story of an App Growing Up", "One server to full architecture: separate database, multiple servers, load balancer, cache, replicas, CDN, queue, sharding. A map of the course", "Done", Y + "Blzq5VqcsFI"),
+    (5, 2, "Scaling Servers and Load Balancers", "Vertical vs horizontal scaling, stateless vs stateful, sessions, Single Point of Failure, redundancy, load balancers (L4 vs L7, algorithms, health checks, sticky sessions, failover)", "Done", Y + "6JjFSJK0Y_w"),
+    (6, 3, "SQL vs NoSQL", "Tables, keys, joins, transactions, ACID, normalization vs denormalization, NoSQL types (key-value, document, wide-column, graph), BASE, how to choose", "Done", Y + "sgPK9u_Q9T4"),
+    (7, 3, "Indexing", "Full scan vs index, B-tree and LSM-tree intuition, primary/secondary/composite indexes, why indexes slow down writes", "Done", Y + "w5rvdOsvPV8"),
+    (8, 3, "Replication", "Leader-follower, sync vs async, replication lag, read-your-writes, failover, multi-leader and leaderless replication, quorums", "Done", Y + "sExuv_ZfNBA"),
+    (9, 3, "Sharding and Consistent Hashing", "Vertical vs horizontal partitioning, shard keys, range vs hash sharding, hotspots and the celebrity problem, resharding, cross-shard queries, why hash % N breaks, hash ring, virtual nodes", "Done", Y + "yA7WcTHnv3I"),
+    (10, 4, "Caching", "Cache hit/miss, where caches live, TTL, eviction (LRU, LFU), cache-aside, read-through, write-through, write-back, invalidation, thundering herd, cache penetration, hot keys, Redis vs Memcached", "Done", Y + "-rUAoWPYXLE"),
+    (11, 4, "Object Storage and CDNs", "Why files don't belong in a database, blob storage (S3), metadata vs content, chunking, presigned URLs, how CDNs work, edge servers, push vs pull, edge invalidation, GeoDNS and Anycast", "Done", Y + "-7K7hHVNPMw"),
+    (12, 1, "How Computers Talk: Protocols", "HTTP/HTTPS, methods, status codes, headers, cookies, TCP vs UDP, ports, TLS basics", "Not started", ""),
     (13, 5, "APIs and Real-Time Communication", "REST principles, idempotency, pagination, versioning, error handling, REST vs gRPC vs GraphQL, polling, long polling, WebSockets, Server-Sent Events, webhooks", "Not started", ""),
     (14, 5, "Message Queues and Kafka", "Producers and consumers, decoupling, absorbing spikes, delivery guarantees, dead letter queues, ordering, queue vs pub/sub, Kafka (topics, partitions, consumer groups, offsets), event-driven architecture", "Not started", ""),
     (15, 5, "Microservices, Proxies and API Gateways", "Monolith vs microservices, service boundaries, service discovery, forward vs reverse proxy, Nginx, API gateways, when microservices are a bad idea", "Not started", ""),
