@@ -101,7 +101,7 @@ const weeks = road.weeks.map((w) => {
   for (const i of t.items) if (i.hours) { (days[k] ??= { d: DN[k], items: [] }).items.push(i.text); u += i.hours; if (u >= SL[k]) { k++; u = 0; } }
   return { n: w.n, kind: t.title.split(":")[0], title: t.title.replace(/^\w+: /, ""), goal: t.items.find((i) => i.type === "milestone")?.text || "", days };
 });
-const repo = (() => { try { const m = execFileSync("git", ["remote", "get-url", "origin"], { cwd: ROOT, stdio: ["ignore", "pipe", "ignore"] }).toString().match(/[:/]([\w.-]+\/[\w.-]+?)(?:\.git)?\s*$/); return m ? "https://github.com/" + m[1] : ""; } catch { return ""; } })();
+const repo = (() => { try { const m = execFileSync("git", ["remote", "get-url", "origin"], { cwd: ROOT, stdio: ["ignore", "pipe", "ignore"] }).toString().match(/[:/]([\w.-]+\/[\w.-]+?)(?:\.git)?\s*$/); if (!m) return ""; const sub = execFileSync("git", ["rev-parse", "--show-prefix"], { cwd: ROOT, stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); return "https://github.com/" + m[1] + "/blob/main/" + sub; } catch { return ""; } })();
 const J = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
 
 // PDFs first, so the page links only to files that exist
@@ -127,7 +127,7 @@ if (!process.argv.includes("--no-pdf")) {
 }
 const pdfs = fs.readdirSync(p("pdf")).filter((f) => f.endsWith(".pdf")).map((f) => +f.slice(5, 7));
 const handbook = md(read("context", "handbook.md"), "context/handbook.md", { id: "handbook" }), mistakes = md(read("journal", "mistakes.md"), "journal/mistakes.md", { id: "mistakes" });
-const arts = lessons.map((l) => `<article class="view lesson" id="v-${l.id}" hidden><p class="crumb"><a href="#week-${l.week}">Week ${l.week}</a></p><h1>${esc(l.title)}</h1>${l.html}<section class="notes"><h2>My notes</h2><label for="n-${l.id}">Write anything you want to remember. It saves as you type.</label><textarea id="n-${l.id}" data-note="${l.id}" rows="7"></textarea><p class="row"><button type="button" data-copy="${l.id}">Copy my notes</button>${repo && pdfs.includes(l.week) ? `<a class="btn" href="${repo}/blob/main/pdf/week-${String(l.week).padStart(2, "0")}.pdf">Week ${l.week} PDF</a>` : ""}<span class="saved" role="status"></span></p></section></article>`).join("\n");
+const arts = lessons.map((l) => `<article class="view lesson" id="v-${l.id}" hidden><p class="crumb"><a href="#week-${l.week}">Week ${l.week}</a></p><h1>${esc(l.title)}</h1>${l.html}<section class="notes"><h2>My notes</h2><label for="n-${l.id}">Write anything you want to remember. It saves as you type.</label><textarea id="n-${l.id}" data-note="${l.id}" rows="7"></textarea><p class="row"><button type="button" data-copy="${l.id}">Copy my notes</button>${repo && pdfs.includes(l.week) ? `<a class="btn" href="${repo}pdf/week-${String(l.week).padStart(2, "0")}.pdf">Week ${l.week} PDF</a>` : ""}<span class="saved" role="status"></span></p></section></article>`).join("\n");
 const put = (t, k, v) => { if (!t.includes(k)) fail(`template is missing ${k}`); return t.split(k).join(v); };
 let page = read("tools", "template.html");
 page = put(page, "/*DATA*/", `const WEEKS=${J(weeks)},LESSONS=${J(lessons.map(({ html, ...l }) => l))};`);
