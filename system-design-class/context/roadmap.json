@@ -1,0 +1,2248 @@
+{
+  "schemaVersion": 1,
+  "id": "system-design-hld-lld-26-weeks",
+  "title": "System Design: HLD + LLD in Java, 26 Weeks",
+  "description": "A beginner-paced plan, 10 hours a week from 1 Jan to 30 Jun 2027 next to 10 hours of DSA. Each week teaches two or three ideas and uses them in one main design, plus one small exercise. Two weeks are kept free of new topics for catching up. It includes two full weeks on AI systems, with one small AI feature to build. It aims at SDE2 rounds outside Google-level companies.",
+  "startDate": "2027-01-01",
+  "endDate": "2027-06-30",
+  "weeklyHours": 10,
+  "tracks": [
+    {
+      "id": "sd",
+      "name": "System Design",
+      "color": "#7A4FD6"
+    }
+  ],
+  "schedule": [
+    {
+      "day": "fri",
+      "track": "sd",
+      "hours": 1,
+      "note": "Learn the first topic"
+    },
+    {
+      "day": "sat",
+      "track": "sd",
+      "hours": 2.5,
+      "note": "Learn, then start the main design"
+    },
+    {
+      "day": "sun",
+      "track": "sd",
+      "hours": 2.5,
+      "note": "Main design, or a timed round"
+    },
+    {
+      "day": "mon",
+      "track": "sd",
+      "hours": 1,
+      "note": "Finish the main design"
+    },
+    {
+      "day": "tue",
+      "track": "sd",
+      "hours": 1,
+      "note": "Compare, test and tidy up"
+    },
+    {
+      "day": "wed",
+      "track": "sd",
+      "hours": 1,
+      "note": "One small exercise"
+    },
+    {
+      "day": "thu",
+      "track": "sd",
+      "hours": 1,
+      "note": "Explain it aloud, then catch up or rest"
+    }
+  ],
+  "rules": [
+    "One main design a week. Understanding it well matters more than finishing everything.",
+    "Items are in day order: Friday 1h, Saturday 2.5h, Sunday 2.5h, then 1h a day. Take the next unticked one.",
+    "HLD weeks: 1, 2, 5, 6, 10, 11, 14, 15, 19, 20, 23, 24, 25. LLD weeks: 3, 4, 7, 8, 12, 13, 16, 17, 21, 22. Mixed weeks: 9, 18, 26.",
+    "A ref such as L14 is the playlist lecture. Watch it in that slot if you have not seen it. If it is not out, use any short article or video.",
+    "Weeks 1, 2 and 6: read a worked design first, then redraw it. From week 10: try it yourself first, then compare.",
+    "Where to find worked designs: the playlist design videos if they are out, the System Design Primer on GitHub, Hello Interview, or Alex Xu's System Design Interview. Pick one per design, not all of them.",
+    "For LLD solutions: the awesome-low-level-design repository on GitHub. Look only after your own code runs, except in week 3.",
+    "For the AI weeks: Anthropic's 'Building effective agents' for workflows and orchestrators, the OWASP Top 10 for LLM applications for guardrails, and one company engineering blog.",
+    "Every LLD design follows the same 7 steps and folder structure from week 3.",
+    "Small designs are an outline and one diagram in an hour. Stop when the hour ends.",
+    "If a topic is not clear after its hour, write down the question and move on. Using it in the design usually helps, and catch-up weeks are for the rest.",
+    "Behind? Skip in this order: optional items, the Wednesday exercise, then the closer look on Monday. Never skip the main design or the catch-up weeks.",
+    "Even when behind, keep these small ones, because they are on your senior's lists or often asked: HashMap (week 3), REST API build and Bloom filter (5), sharding strategy and typeahead (11), Google Drive (15), file system (16), message queue (18), e-commerce (20), Stack Overflow (9).",
+    "Timed rounds: a small version that runs beats a large one that does not. Not finishing the first few is normal.",
+    "In a bad week, or when DSA is heavy, do only the topics and the Sunday block. That still counts as a good week."
+  ],
+  "weeks": [
+    {
+      "n": 1,
+      "title": "HLD: How systems work → URL shortener",
+      "tracks": {
+        "sd": {
+          "title": "HLD: How systems work → URL shortener",
+          "focus": "Start slowly. Learn how one request travels and how a design answer is built, then study one simple design and redraw it.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "L2 + L3 One request end to end: browser, DNS, server, database, HTTP, TCP vs UDP",
+              "hours": 1,
+              "tag": "HLD · Basics",
+              "ref": "L2",
+              "id": "sd27k-w1-1"
+            },
+            {
+              "type": "learn",
+              "text": "L1 + L22 Requirements and the design steps: what it does, how well it must work, then APIs, data, diagram",
+              "hours": 1,
+              "tag": "HLD · Method",
+              "ref": "L1",
+              "id": "sd27k-w1-2"
+            },
+            {
+              "type": "learn",
+              "text": "L13 REST API basics: endpoints, GET and POST, status codes. Write the endpoints for a todo app and for your URL shortener",
+              "hours": 1,
+              "tag": "HLD · APIs",
+              "ref": "L13",
+              "id": "sd27k-w1-3"
+            },
+            {
+              "type": "build",
+              "text": "URL shortener: read one worked solution, close it, then write the requirements from memory. Create a short link, open it, optional expiry.",
+              "hours": 0.5,
+              "tag": "HLD · URL shortener",
+              "id": "sd27k-w1-4"
+            },
+            {
+              "type": "build",
+              "text": "URL shortener: redraw it yourself, then add detail. APIs, tables, diagram, then how a short ID is made (a counter turned into base62)",
+              "hours": 2.5,
+              "tag": "HLD · URL shortener",
+              "id": "sd27k-w1-5"
+            },
+            {
+              "type": "build",
+              "text": "URL shortener, one closer look: what happens step by step when someone opens a short link",
+              "hours": 1,
+              "tag": "HLD · URL shortener",
+              "id": "sd27k-w1-6"
+            },
+            {
+              "type": "build",
+              "text": "URL shortener: compare with a good write-up, fix your diagram, write a one-page summary",
+              "hours": 1,
+              "tag": "HLD · URL shortener",
+              "id": "sd27k-w1-7"
+            },
+            {
+              "type": "learn",
+              "text": "L4 Rough estimates: requests per second and storage in round numbers, for one app you use",
+              "hours": 1,
+              "tag": "HLD · Estimates",
+              "ref": "L4",
+              "url": "https://www.youtube.com/watch?v=Dhkli6PCAs4",
+              "id": "sd27k-w1-8"
+            },
+            {
+              "type": "revise",
+              "text": "Explain URL shortener aloud in simple words, without notes",
+              "hours": 0.5,
+              "tag": "HLD · Recall",
+              "id": "sd27k-w1-9"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "HLD · Catch-up",
+              "id": "sd27k-w1-10"
+            },
+            {
+              "type": "milestone",
+              "text": "You can draw the URL shortener from memory and explain each box in one sentence.",
+              "id": "sd27k-w1-11"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 2,
+      "title": "HLD: Scaling and caching → Rate limiter",
+      "tracks": {
+        "sd": {
+          "title": "HLD: Scaling and caching → Rate limiter",
+          "focus": "Learn what to add when one server is not enough, then study and redraw a rate limiter.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "L5 + L6 Scaling: bigger server vs more servers, stateless servers, load balancer, health checks",
+              "hours": 1,
+              "tag": "HLD · Scaling",
+              "ref": "L5",
+              "url": "https://www.youtube.com/watch?v=Blzq5VqcsFI",
+              "id": "sd27k-w2-1"
+            },
+            {
+              "type": "learn",
+              "text": "L11 Caching: cache-aside, expiry (TTL), what happens when data changes",
+              "hours": 1,
+              "tag": "HLD · Caching",
+              "ref": "L11",
+              "id": "sd27k-w2-2"
+            },
+            {
+              "type": "learn",
+              "text": "Redis basics: key-value, counters, expiry, sorted sets",
+              "hours": 1,
+              "tag": "HLD · Redis",
+              "id": "sd27k-w2-3"
+            },
+            {
+              "type": "build",
+              "text": "Rate limiter: read one worked solution, close it, then write the requirements from memory. Limit each user to 100 requests a minute across several servers.",
+              "hours": 0.5,
+              "tag": "HLD · Rate limiter",
+              "id": "sd27k-w2-4"
+            },
+            {
+              "type": "build",
+              "text": "Rate limiter: redraw it yourself, then add detail. APIs, tables, diagram, then the token bucket idea with counters in Redis",
+              "hours": 2.5,
+              "tag": "HLD · Rate limiter",
+              "id": "sd27k-w2-5"
+            },
+            {
+              "type": "build",
+              "text": "Rate limiter, one closer look: what to do when Redis is down: allow or block?",
+              "hours": 1,
+              "tag": "HLD · Rate limiter",
+              "id": "sd27k-w2-6"
+            },
+            {
+              "type": "build",
+              "text": "Rate limiter: compare with a good write-up, fix your diagram, write a one-page summary",
+              "hours": 1,
+              "tag": "HLD · Rate limiter",
+              "id": "sd27k-w2-7"
+            },
+            {
+              "type": "build",
+              "text": "Improve last week's URL shortener: add a load balancer and a cache, one line on what each fixes",
+              "hours": 1,
+              "tag": "HLD · URL shortener",
+              "id": "sd27k-w2-8"
+            },
+            {
+              "type": "revise",
+              "text": "Explain Rate limiter aloud in simple words, without notes",
+              "hours": 0.5,
+              "tag": "HLD · Recall",
+              "id": "sd27k-w2-9"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "HLD · Catch-up",
+              "id": "sd27k-w2-10"
+            },
+            {
+              "type": "milestone",
+              "text": "You can explain when a cache helps, how it goes stale, and how a token bucket works.",
+              "id": "sd27k-w2-11"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 3,
+      "title": "LLD: OOP and class diagrams → Library Management",
+      "tracks": {
+        "sd": {
+          "title": "LLD: OOP and class diagrams → Library Management",
+          "focus": "Java OOP basics, then your first design, kept small.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "OOP: the four pillars, interface vs abstract class, composition over inheritance, private fields, enums",
+              "hours": 1,
+              "tag": "LLD · OOP",
+              "id": "sd27k-w3-1"
+            },
+            {
+              "type": "learn",
+              "text": "Class diagrams, and the 7-step LLD template and folder structure in your short notes. Use them for every LLD design",
+              "hours": 1,
+              "tag": "LLD · Template",
+              "id": "sd27k-w3-2"
+            },
+            {
+              "type": "build",
+              "text": "Library Management: requirements and class diagram. Look at one finished class diagram first, close it, then draw your own. Books, copies, members, borrow, return.",
+              "hours": 1.5,
+              "tag": "LLD · Library Management",
+              "id": "sd27k-w3-3"
+            },
+            {
+              "type": "build",
+              "text": "Library Management: code the main flow in Java. Keep models, services and storage in separate classes",
+              "hours": 2.5,
+              "tag": "LLD · Library Management",
+              "id": "sd27k-w3-4"
+            },
+            {
+              "type": "build",
+              "text": "Library Management: finish the code. Add late fees and search by title",
+              "hours": 1,
+              "tag": "LLD · Library Management",
+              "id": "sd27k-w3-5"
+            },
+            {
+              "type": "build",
+              "text": "Library Management: test it and tidy up. Set up JUnit and write your first two tests: borrow limit reached, book already borrowed",
+              "hours": 1,
+              "tag": "LLD · Library Management",
+              "id": "sd27k-w3-6"
+            },
+            {
+              "type": "learn",
+              "text": "HashMap internals: equals and hashCode, buckets, collisions, resizing. Understand it, no need to code it",
+              "hours": 1,
+              "tag": "LLD · HashMap",
+              "id": "sd27k-w3-7"
+            },
+            {
+              "type": "revise",
+              "text": "Compare your Library Management with one good solution, then say aloud the main thing you would change and why",
+              "hours": 0.5,
+              "tag": "LLD · Compare",
+              "id": "sd27k-w3-8"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "LLD · Catch-up",
+              "id": "sd27k-w3-9"
+            },
+            {
+              "type": "milestone",
+              "text": "Library Management runs from a Main and matches your diagram.",
+              "id": "sd27k-w3-10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 4,
+      "title": "LLD: SOLID, Strategy, Factory → Tic Tac Toe",
+      "tracks": {
+        "sd": {
+          "title": "LLD: SOLID, Strategy, Factory → Tic Tac Toe",
+          "focus": "Rules for clean classes and the two patterns you will use most.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "SOLID: the five principles, one small Java example each",
+              "hours": 1,
+              "tag": "LLD · SOLID",
+              "id": "sd27k-w4-1"
+            },
+            {
+              "type": "learn",
+              "text": "Strategy and Factory: swap behaviour, and create objects in one place",
+              "hours": 1,
+              "tag": "LLD · Strategy, Factory",
+              "id": "sd27k-w4-2"
+            },
+            {
+              "type": "build",
+              "text": "Tic Tac Toe: requirements and class diagram. N by N board, two players, win and draw.",
+              "hours": 1.5,
+              "tag": "LLD · Tic Tac Toe",
+              "id": "sd27k-w4-3"
+            },
+            {
+              "type": "build",
+              "text": "Tic Tac Toe: code the main flow in Java. Strategy for the win rule, Factory for players",
+              "hours": 2.5,
+              "tag": "LLD · Tic Tac Toe",
+              "id": "sd27k-w4-4"
+            },
+            {
+              "type": "build",
+              "text": "Tic Tac Toe: finish the code. Add a simple bot player as a new class",
+              "hours": 1,
+              "tag": "LLD · Tic Tac Toe",
+              "id": "sd27k-w4-5"
+            },
+            {
+              "type": "build",
+              "text": "Tic Tac Toe: test it and tidy up. Row, column and diagonal wins, a draw, an invalid move",
+              "hours": 1,
+              "tag": "LLD · Tic Tac Toe",
+              "id": "sd27k-w4-6"
+            },
+            {
+              "type": "build",
+              "text": "Take one messy class and fix two SOLID problems in it",
+              "hours": 1,
+              "tag": "LLD · SOLID",
+              "id": "sd27k-w4-7"
+            },
+            {
+              "type": "revise",
+              "text": "Compare your Tic Tac Toe with one good solution, then say aloud the main thing you would change and why",
+              "hours": 0.5,
+              "tag": "LLD · Compare",
+              "id": "sd27k-w4-8"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "LLD · Catch-up",
+              "id": "sd27k-w4-9"
+            },
+            {
+              "type": "milestone",
+              "text": "Adding a new player type means adding a class, not editing old ones.",
+              "id": "sd27k-w4-10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 5,
+      "title": "HLD: Databases → URL shortener REST API",
+      "tracks": {
+        "sd": {
+          "title": "HLD: Databases → URL shortener REST API",
+          "focus": "Learn how databases work, then use one for real by building the system you designed in week 1.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "L7 SQL vs NoSQL: tables, transactions, when to pick which",
+              "hours": 1,
+              "tag": "HLD · Databases",
+              "ref": "L7",
+              "url": "https://youtu.be/sgPK9u_Q9T4",
+              "id": "sd27k-w5-1"
+            },
+            {
+              "type": "learn",
+              "text": "L8 Indexes: why they make reads fast and writes slower",
+              "hours": 1,
+              "tag": "HLD · Databases",
+              "ref": "L8",
+              "url": "https://youtu.be/w5rvdOsvPV8",
+              "id": "sd27k-w5-2"
+            },
+            {
+              "type": "learn",
+              "text": "L9 Replication: a leader, copies for reads, and why a copy can be behind",
+              "hours": 1,
+              "tag": "HLD · Databases",
+              "ref": "L9",
+              "url": "https://youtu.be/sExuv_ZfNBA",
+              "id": "sd27k-w5-3"
+            },
+            {
+              "type": "build",
+              "text": "URL shortener API: write down the endpoints, the table and its index, and set up an empty project",
+              "hours": 0.5,
+              "tag": "HLD · REST API build",
+              "id": "sd27k-w5-4"
+            },
+            {
+              "type": "build",
+              "text": "Practical coding, 2h then 30 min review: URL shortener REST API in your daily stack with a real database. Create, redirect, expiry, input checks, clear error codes. Note your time, but don't worry about it yet",
+              "hours": 2.5,
+              "tag": "HLD · REST API build",
+              "id": "sd27k-w5-5"
+            },
+            {
+              "type": "build",
+              "text": "URL shortener API: finish it. Add a list endpoint with pagination, and 3 tests",
+              "hours": 1,
+              "tag": "HLD · REST API build",
+              "id": "sd27k-w5-6"
+            },
+            {
+              "type": "build",
+              "text": "Small design, Pastebin: outline and diagram only. What changes from the URL shortener when the text is large?",
+              "hours": 1,
+              "tag": "HLD · Pastebin",
+              "id": "sd27k-w5-7"
+            },
+            {
+              "type": "learn",
+              "text": "Bloom filter: a quick 'definitely not / maybe' check; use it for custom aliases in your URL shortener",
+              "hours": 1,
+              "tag": "HLD · Bloom filter",
+              "id": "sd27k-w5-8"
+            },
+            {
+              "type": "revise",
+              "text": "Explain your API, its table and its index aloud in simple words, without notes",
+              "hours": 0.5,
+              "tag": "HLD · Recall",
+              "id": "sd27k-w5-9"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "HLD · Catch-up",
+              "id": "sd27k-w5-10"
+            },
+            {
+              "type": "milestone",
+              "text": "Your API creates and opens short links from a real database, and you can say why the short code has an index.",
+              "id": "sd27k-w5-11"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 6,
+      "title": "HLD: Queues → Notification system",
+      "tracks": {
+        "sd": {
+          "title": "HLD: Queues → Notification system",
+          "focus": "Learn to do slow work in the background, then design the classic example.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "L14 Queues and Kafka: producer, consumer, partitions, consumer groups",
+              "hours": 1,
+              "tag": "HLD · Queues and Kafka",
+              "ref": "L14",
+              "id": "sd27k-w6-1"
+            },
+            {
+              "type": "learn",
+              "text": "L19 When things fail: timeouts, retries with a growing wait, dead letter queue, circuit breaker",
+              "hours": 1,
+              "tag": "HLD · Reliability",
+              "ref": "L19",
+              "id": "sd27k-w6-2"
+            },
+            {
+              "type": "learn",
+              "text": "L13 APIs, part 2: webhooks, pagination, and idempotency (a repeat request is safe)",
+              "hours": 1,
+              "tag": "HLD · APIs",
+              "ref": "L13",
+              "id": "sd27k-w6-3"
+            },
+            {
+              "type": "build",
+              "text": "Notification system: read one worked solution, close it, then write the requirements from memory. Email, SMS and push, with user preferences.",
+              "hours": 0.5,
+              "tag": "HLD · Notification system",
+              "id": "sd27k-w6-4"
+            },
+            {
+              "type": "build",
+              "text": "Notification system: redraw it yourself, then add detail. APIs, tables, diagram, then one queue per channel, workers, and what happens when a provider is down",
+              "hours": 2.5,
+              "tag": "HLD · Notification system",
+              "id": "sd27k-w6-5"
+            },
+            {
+              "type": "build",
+              "text": "Notification system, one closer look: how you avoid sending the same message twice",
+              "hours": 1,
+              "tag": "HLD · Notification system",
+              "id": "sd27k-w6-6"
+            },
+            {
+              "type": "build",
+              "text": "Notification system: compare with a good write-up, fix your diagram, write a one-page summary",
+              "hours": 1,
+              "tag": "HLD · Notification system",
+              "id": "sd27k-w6-7"
+            },
+            {
+              "type": "build",
+              "text": "Small design, webhook delivery: outline and diagram only. What changes compared with notifications?",
+              "hours": 1,
+              "tag": "HLD · Webhooks",
+              "id": "sd27k-w6-8"
+            },
+            {
+              "type": "revise",
+              "text": "Explain Notification system aloud in simple words, without notes",
+              "hours": 0.5,
+              "tag": "HLD · Recall",
+              "id": "sd27k-w6-9"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "HLD · Catch-up",
+              "id": "sd27k-w6-10"
+            },
+            {
+              "type": "stretch",
+              "text": "Optional: web crawler",
+              "id": "sd27k-w6-11"
+            },
+            {
+              "type": "milestone",
+              "text": "You can explain what happens to notifications if the email provider is down for an hour.",
+              "id": "sd27k-w6-12"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 7,
+      "title": "LLD: Singleton, Builder, Decorator → Parking Lot",
+      "tracks": {
+        "sd": {
+          "title": "LLD: Singleton, Builder, Decorator → Parking Lot",
+          "focus": "Three small patterns and the most asked LLD question.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "Singleton and Builder: one safe Singleton version, and when Builder helps",
+              "hours": 1,
+              "tag": "LLD · Singleton, Builder",
+              "id": "sd27k-w7-1"
+            },
+            {
+              "type": "learn",
+              "text": "Decorator: add extras by wrapping an object",
+              "hours": 1,
+              "tag": "LLD · Decorator",
+              "id": "sd27k-w7-2"
+            },
+            {
+              "type": "build",
+              "text": "Parking Lot: requirements and class diagram. Floors, spot types, vehicles, tickets, fees.",
+              "hours": 1.5,
+              "tag": "LLD · Parking Lot",
+              "id": "sd27k-w7-3"
+            },
+            {
+              "type": "build",
+              "text": "Parking Lot: code the main flow in Java. Strategy for fees, Factory for vehicles",
+              "hours": 2.5,
+              "tag": "LLD · Parking Lot",
+              "id": "sd27k-w7-4"
+            },
+            {
+              "type": "build",
+              "text": "Parking Lot: finish the code. Add exit and payment, and create tickets with a Builder",
+              "hours": 1,
+              "tag": "LLD · Parking Lot",
+              "id": "sd27k-w7-5"
+            },
+            {
+              "type": "build",
+              "text": "Parking Lot: test it and tidy up. Lot full, wrong spot type, fee for several hours",
+              "hours": 1,
+              "tag": "LLD · Parking Lot",
+              "id": "sd27k-w7-6"
+            },
+            {
+              "type": "build",
+              "text": "Coffee pricing with Decorator: base drink plus add-ons",
+              "hours": 1,
+              "tag": "LLD · Decorator",
+              "id": "sd27k-w7-7"
+            },
+            {
+              "type": "revise",
+              "text": "Compare your Parking Lot with one good solution, then say aloud the main thing you would change and why",
+              "hours": 0.5,
+              "tag": "LLD · Compare",
+              "id": "sd27k-w7-8"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "LLD · Catch-up",
+              "id": "sd27k-w7-9"
+            },
+            {
+              "type": "milestone",
+              "text": "Parking Lot runs from a Main, and a new fee rule is a new class.",
+              "id": "sd27k-w7-10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 8,
+      "title": "LLD: State and Chain of Responsibility → ATM",
+      "tracks": {
+        "sd": {
+          "title": "LLD: State and Chain of Responsibility → ATM",
+          "focus": "Designs where the allowed action depends on the current state.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "State: draw the states and arrows first; how it differs from Strategy",
+              "hours": 1,
+              "tag": "LLD · State",
+              "id": "sd27k-w8-1"
+            },
+            {
+              "type": "learn",
+              "text": "Chain of Responsibility: pass a request along handlers",
+              "hours": 1,
+              "tag": "LLD · Chain of Responsibility",
+              "id": "sd27k-w8-2"
+            },
+            {
+              "type": "build",
+              "text": "ATM: requirements and class diagram. Insert card, enter PIN, check balance, withdraw.",
+              "hours": 1.5,
+              "tag": "LLD · ATM",
+              "id": "sd27k-w8-3"
+            },
+            {
+              "type": "build",
+              "text": "ATM: code the main flow in Java. State for the card and PIN flow",
+              "hours": 2.5,
+              "tag": "LLD · ATM",
+              "id": "sd27k-w8-4"
+            },
+            {
+              "type": "build",
+              "text": "ATM: finish the code. Dispense 500, 200 and 100 notes with Chain of Responsibility",
+              "hours": 1,
+              "tag": "LLD · ATM",
+              "id": "sd27k-w8-5"
+            },
+            {
+              "type": "build",
+              "text": "ATM: test it and tidy up. Wrong PIN, not enough balance, not enough cash",
+              "hours": 1,
+              "tag": "LLD · ATM",
+              "id": "sd27k-w8-6"
+            },
+            {
+              "type": "build",
+              "text": "Vending Machine, on paper: state diagram and class diagram only",
+              "hours": 1,
+              "tag": "LLD · State",
+              "id": "sd27k-w8-7"
+            },
+            {
+              "type": "revise",
+              "text": "Compare your ATM with one good solution, then say aloud the main thing you would change and why",
+              "hours": 0.5,
+              "tag": "LLD · Compare",
+              "id": "sd27k-w8-8"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "LLD · Catch-up",
+              "id": "sd27k-w8-9"
+            },
+            {
+              "type": "milestone",
+              "text": "You can draw the state diagram and explain State vs Strategy.",
+              "id": "sd27k-w8-10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 9,
+      "title": "Mixed: Catch-up 1 + first 2-hour coding round",
+      "tracks": {
+        "sd": {
+          "title": "Mixed: Catch-up 1 + first 2-hour coding round",
+          "focus": "No new topics. Finish what is left, repeat what felt weak, and try your first timed round.",
+          "items": [
+            {
+              "type": "revise",
+              "text": "List what is unfinished or still confusing from weeks 1 to 8, and pick the top three",
+              "hours": 1,
+              "tag": "Mixed · Catch-up",
+              "id": "sd27k-w9-1"
+            },
+            {
+              "type": "revise",
+              "text": "Finish or relearn your top three",
+              "hours": 2.5,
+              "tag": "Mixed · Catch-up",
+              "id": "sd27k-w9-2"
+            },
+            {
+              "type": "build",
+              "text": "Machine coding, 2h then 30 min review: Snake Game, as a text version. Moving, eating, growing, hitting a wall or itself. A small working version beats a big broken one",
+              "hours": 2.5,
+              "tag": "Mixed · Machine coding",
+              "id": "sd27k-w9-3"
+            },
+            {
+              "type": "revise",
+              "text": "OOD discussion, 45 min aloud: Stack Overflow, no code. Questions, answers, votes, reputation",
+              "hours": 1,
+              "tag": "Mixed · OOD discussion",
+              "id": "sd27k-w9-4"
+            },
+            {
+              "type": "revise",
+              "text": "HLD redo from memory: Notification system",
+              "hours": 1,
+              "tag": "Mixed · Recall",
+              "id": "sd27k-w9-5"
+            },
+            {
+              "type": "revise",
+              "text": "Pattern sheet: the seven patterns so far, one line each with where you used it. Add new ones as you learn them",
+              "hours": 1,
+              "tag": "Mixed · Patterns",
+              "id": "sd27k-w9-6"
+            },
+            {
+              "type": "revise",
+              "text": "Rest or catch-up",
+              "hours": 1,
+              "tag": "Mixed · Catch-up",
+              "id": "sd27k-w9-7"
+            },
+            {
+              "type": "milestone",
+              "text": "Weeks 1 to 8 are finished, or you have knowingly dropped what is left. Snake Game runs.",
+              "id": "sd27k-w9-8"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 10,
+      "title": "HLD: Real-time → WhatsApp chat",
+      "tracks": {
+        "sd": {
+          "title": "HLD: Real-time → WhatsApp chat",
+          "focus": "From now on, try each design yourself before reading a solution.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "L13 Real-time options: polling, server-sent events, WebSockets",
+              "hours": 1,
+              "tag": "HLD · Real-time",
+              "ref": "L13",
+              "id": "sd27k-w10-1"
+            },
+            {
+              "type": "learn",
+              "text": "Chat basics: open connections, who is on which server, sent, delivered and read",
+              "hours": 1,
+              "tag": "HLD · Chat",
+              "id": "sd27k-w10-2"
+            },
+            {
+              "type": "learn",
+              "text": "Storing messages: ordering, unique IDs (L17), loading old chats",
+              "hours": 1,
+              "tag": "HLD · Chat",
+              "ref": "L17",
+              "id": "sd27k-w10-3"
+            },
+            {
+              "type": "build",
+              "text": "WhatsApp chat: write the requirements and rough numbers yourself. 1:1 chat, small groups, offline users.",
+              "hours": 0.5,
+              "tag": "HLD · WhatsApp chat",
+              "id": "sd27k-w10-4"
+            },
+            {
+              "type": "build",
+              "text": "WhatsApp chat: design it yourself on paper. APIs, tables, diagram, then how a message reaches someone connected to another server",
+              "hours": 2.5,
+              "tag": "HLD · WhatsApp chat",
+              "id": "sd27k-w10-5"
+            },
+            {
+              "type": "build",
+              "text": "WhatsApp chat, one closer look: what happens when the receiver is offline",
+              "hours": 1,
+              "tag": "HLD · WhatsApp chat",
+              "id": "sd27k-w10-6"
+            },
+            {
+              "type": "build",
+              "text": "WhatsApp chat: compare with a good write-up, fix your diagram, write a one-page summary",
+              "hours": 1,
+              "tag": "HLD · WhatsApp chat",
+              "id": "sd27k-w10-7"
+            },
+            {
+              "type": "build",
+              "text": "Small design, live cricket comments: outline and diagram only. Why is this different from chat?",
+              "hours": 1,
+              "tag": "HLD · Live comments",
+              "id": "sd27k-w10-8"
+            },
+            {
+              "type": "revise",
+              "text": "Explain WhatsApp chat aloud in simple words, without notes",
+              "hours": 0.5,
+              "tag": "HLD · Recall",
+              "id": "sd27k-w10-9"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "HLD · Catch-up",
+              "id": "sd27k-w10-10"
+            },
+            {
+              "type": "stretch",
+              "text": "Optional: video calls",
+              "id": "sd27k-w10-11"
+            },
+            {
+              "type": "milestone",
+              "text": "You can trace one message from sender to an offline receiver.",
+              "id": "sd27k-w10-12"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 11,
+      "title": "HLD: Sharding and feeds → Instagram feed",
+      "tracks": {
+        "sd": {
+          "title": "HLD: Sharding and feeds → Instagram feed",
+          "focus": "Learn to split data and build feeds, plus the search basics behind a search box.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "L10 Sharding: splitting data, choosing a key, hot spots, the idea of consistent hashing",
+              "hours": 1,
+              "tag": "HLD · Sharding",
+              "ref": "L10",
+              "id": "sd27k-w11-1"
+            },
+            {
+              "type": "learn",
+              "text": "Fan-out: build the feed when posting or when reading, and the celebrity problem",
+              "hours": 1,
+              "tag": "HLD · Feeds",
+              "id": "sd27k-w11-2"
+            },
+            {
+              "type": "learn",
+              "text": "L21 Search basics: inverted index, Elasticsearch, suggestions by prefix",
+              "hours": 1,
+              "tag": "HLD · Search",
+              "ref": "L21",
+              "id": "sd27k-w11-3"
+            },
+            {
+              "type": "build",
+              "text": "Instagram feed: write the requirements and rough numbers yourself. Post a photo, follow people, see a home feed.",
+              "hours": 0.5,
+              "tag": "HLD · Instagram feed",
+              "id": "sd27k-w11-4"
+            },
+            {
+              "type": "build",
+              "text": "Instagram feed: design it yourself on paper. APIs, tables, diagram, then how the feed is built for normal users and for celebrities",
+              "hours": 2.5,
+              "tag": "HLD · Instagram feed",
+              "id": "sd27k-w11-5"
+            },
+            {
+              "type": "build",
+              "text": "Instagram feed, one closer look: your sharding strategy. Pick a shard key for posts and for followers, and say which one could become a hot spot",
+              "hours": 1,
+              "tag": "HLD · Instagram feed",
+              "id": "sd27k-w11-6"
+            },
+            {
+              "type": "build",
+              "text": "Instagram feed: compare with a good write-up, fix your diagram, write a one-page summary",
+              "hours": 1,
+              "tag": "HLD · Instagram feed",
+              "id": "sd27k-w11-7"
+            },
+            {
+              "type": "build",
+              "text": "Small design, typeahead search box: outline and diagram. Prepare suggestions ahead of time and cache them",
+              "hours": 1,
+              "tag": "HLD · Typeahead",
+              "id": "sd27k-w11-8"
+            },
+            {
+              "type": "revise",
+              "text": "Explain Instagram feed aloud in simple words, without notes",
+              "hours": 0.5,
+              "tag": "HLD · Recall",
+              "id": "sd27k-w11-9"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "HLD · Catch-up",
+              "id": "sd27k-w11-10"
+            },
+            {
+              "type": "milestone",
+              "text": "You can explain both ways to build a feed and when to mix them.",
+              "id": "sd27k-w11-11"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 12,
+      "title": "LLD: Threads and locks → Logging System",
+      "tracks": {
+        "sd": {
+          "title": "LLD: Threads and locks → Logging System",
+          "focus": "Concurrency is hard for everyone. This week only covers the basics.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "Threads: what a race condition is, synchronized, thread pools",
+              "hours": 1,
+              "tag": "LLD · Concurrency",
+              "id": "sd27k-w12-1"
+            },
+            {
+              "type": "learn",
+              "text": "Locks and safe collections: ReentrantLock, ConcurrentHashMap, BlockingQueue, deadlock",
+              "hours": 1,
+              "tag": "LLD · Concurrency",
+              "id": "sd27k-w12-2"
+            },
+            {
+              "type": "build",
+              "text": "Logging System: requirements and class diagram. Levels, console and file output.",
+              "hours": 1.5,
+              "tag": "LLD · Logging System",
+              "id": "sd27k-w12-3"
+            },
+            {
+              "type": "build",
+              "text": "Logging System: code the main flow in Java. One shared logger, Strategy for outputs",
+              "hours": 2.5,
+              "tag": "LLD · Logging System",
+              "id": "sd27k-w12-4"
+            },
+            {
+              "type": "build",
+              "text": "Logging System: finish the code. Write to the file from a background thread with a BlockingQueue",
+              "hours": 1,
+              "tag": "LLD · Logging System",
+              "id": "sd27k-w12-5"
+            },
+            {
+              "type": "build",
+              "text": "Logging System: test it and tidy up. Ten threads log at once and no line is lost",
+              "hours": 1,
+              "tag": "LLD · Logging System",
+              "id": "sd27k-w12-6"
+            },
+            {
+              "type": "build",
+              "text": "Write one race condition on purpose, then fix it",
+              "hours": 1,
+              "tag": "LLD · Concurrency",
+              "id": "sd27k-w12-7"
+            },
+            {
+              "type": "revise",
+              "text": "Compare your Logging System with one good solution, then say aloud the main thing you would change and why",
+              "hours": 0.5,
+              "tag": "LLD · Compare",
+              "id": "sd27k-w12-8"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "LLD · Catch-up",
+              "id": "sd27k-w12-9"
+            },
+            {
+              "type": "milestone",
+              "text": "You can show a race condition and fix it.",
+              "id": "sd27k-w12-10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 13,
+      "title": "LLD: Observer and seat locking → BookMyShow (code)",
+      "tracks": {
+        "sd": {
+          "title": "LLD: Observer and seat locking → BookMyShow (code)",
+          "focus": "The most useful LLD question for your targets. Next week you design the same system at scale.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "Observer: notify many listeners when something changes",
+              "hours": 1,
+              "tag": "LLD · Observer",
+              "id": "sd27k-w13-1"
+            },
+            {
+              "type": "learn",
+              "text": "Seat locking in code: hold, expire, confirm",
+              "hours": 1,
+              "tag": "LLD · Concurrency",
+              "id": "sd27k-w13-2"
+            },
+            {
+              "type": "build",
+              "text": "BookMyShow: requirements and class diagram. Theatres, shows, seats, booking.",
+              "hours": 1.5,
+              "tag": "LLD · BookMyShow (code)",
+              "id": "sd27k-w13-3"
+            },
+            {
+              "type": "build",
+              "text": "BookMyShow: code the main flow in Java. Seat hold with a timeout, one lock per show",
+              "hours": 2.5,
+              "tag": "LLD · BookMyShow (code)",
+              "id": "sd27k-w13-4"
+            },
+            {
+              "type": "build",
+              "text": "BookMyShow: finish the code. Release expired holds",
+              "hours": 1,
+              "tag": "LLD · BookMyShow (code)",
+              "id": "sd27k-w13-5"
+            },
+            {
+              "type": "build",
+              "text": "BookMyShow: test it and tidy up. Two threads book one seat and only one wins",
+              "hours": 1,
+              "tag": "LLD · BookMyShow (code)",
+              "id": "sd27k-w13-6"
+            },
+            {
+              "type": "build",
+              "text": "API and tables for BookMyShow: endpoints, main tables, and the query that stops double booking",
+              "hours": 1,
+              "tag": "LLD · API design",
+              "id": "sd27k-w13-7"
+            },
+            {
+              "type": "revise",
+              "text": "Compare your BookMyShow with one good solution, then say aloud the main thing you would change and why",
+              "hours": 0.5,
+              "tag": "LLD · Compare",
+              "id": "sd27k-w13-8"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "LLD · Catch-up",
+              "id": "sd27k-w13-9"
+            },
+            {
+              "type": "milestone",
+              "text": "A test proves two people cannot book the same seat.",
+              "id": "sd27k-w13-10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 14,
+      "title": "HLD: Consistency and locking → BookMyShow at scale",
+      "tracks": {
+        "sd": {
+          "title": "HLD: Consistency and locking → BookMyShow at scale",
+          "focus": "You coded this last week, so the problem is familiar. Now design the whole system.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "L16 Consistency: CAP in plain words, when old data is fine and when it is not",
+              "hours": 1,
+              "tag": "HLD · Consistency",
+              "ref": "L16",
+              "id": "sd27k-w14-1"
+            },
+            {
+              "type": "learn",
+              "text": "Locking: database row lock, version check, Redis lock with expiry",
+              "hours": 1,
+              "tag": "HLD · Locking",
+              "id": "sd27k-w14-2"
+            },
+            {
+              "type": "learn",
+              "text": "Handling a rush: waiting room, queue, atomic stock count",
+              "hours": 1,
+              "tag": "HLD · Load spikes",
+              "id": "sd27k-w14-3"
+            },
+            {
+              "type": "build",
+              "text": "BookMyShow at scale: write the requirements and rough numbers yourself. Browse shows, hold a seat, pay.",
+              "hours": 0.5,
+              "tag": "HLD · BookMyShow at scale",
+              "id": "sd27k-w14-4"
+            },
+            {
+              "type": "build",
+              "text": "BookMyShow at scale: design it yourself on paper. APIs, tables, diagram, then seat hold and payment without double booking",
+              "hours": 2.5,
+              "tag": "HLD · BookMyShow at scale",
+              "id": "sd27k-w14-5"
+            },
+            {
+              "type": "build",
+              "text": "BookMyShow at scale, one closer look: what happens if payment succeeds after the hold expires",
+              "hours": 1,
+              "tag": "HLD · BookMyShow at scale",
+              "id": "sd27k-w14-6"
+            },
+            {
+              "type": "build",
+              "text": "BookMyShow at scale: compare with a good write-up, fix your diagram, write a one-page summary",
+              "hours": 1,
+              "tag": "HLD · BookMyShow at scale",
+              "id": "sd27k-w14-7"
+            },
+            {
+              "type": "build",
+              "text": "Small design, IRCTC Tatkal or a flash sale: outline and diagram only",
+              "hours": 1,
+              "tag": "HLD · Flash sale",
+              "id": "sd27k-w14-8"
+            },
+            {
+              "type": "revise",
+              "text": "Explain BookMyShow at scale aloud in simple words, without notes",
+              "hours": 0.5,
+              "tag": "HLD · Recall",
+              "id": "sd27k-w14-9"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "HLD · Catch-up",
+              "id": "sd27k-w14-10"
+            },
+            {
+              "type": "milestone",
+              "text": "You can explain three ways to lock a seat and pick one.",
+              "id": "sd27k-w14-11"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 15,
+      "title": "HLD: Files and video → YouTube",
+      "tracks": {
+        "sd": {
+          "title": "HLD: Files and video → YouTube",
+          "focus": "Learn how large files are stored and delivered.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "L12 Object storage and CDN: files vs their details, upload links, serving from nearby",
+              "hours": 1,
+              "tag": "HLD · Storage and CDN",
+              "ref": "L12",
+              "id": "sd27k-w15-1"
+            },
+            {
+              "type": "learn",
+              "text": "Video basics: upload, convert to several qualities, stream in small pieces",
+              "hours": 1,
+              "tag": "HLD · Video",
+              "id": "sd27k-w15-2"
+            },
+            {
+              "type": "learn",
+              "text": "Large uploads: chunks, resume after failure",
+              "hours": 1,
+              "tag": "HLD · Storage and CDN",
+              "id": "sd27k-w15-3"
+            },
+            {
+              "type": "build",
+              "text": "YouTube: write the requirements and rough numbers yourself. Upload a video, watch a video.",
+              "hours": 0.5,
+              "tag": "HLD · YouTube",
+              "id": "sd27k-w15-4"
+            },
+            {
+              "type": "build",
+              "text": "YouTube: design it yourself on paper. APIs, tables, diagram, then the path from upload to playback",
+              "hours": 2.5,
+              "tag": "HLD · YouTube",
+              "id": "sd27k-w15-5"
+            },
+            {
+              "type": "build",
+              "text": "YouTube, one closer look: what changes when millions watch one live match",
+              "hours": 1,
+              "tag": "HLD · YouTube",
+              "id": "sd27k-w15-6"
+            },
+            {
+              "type": "build",
+              "text": "YouTube: compare with a good write-up, fix your diagram, write a one-page summary",
+              "hours": 1,
+              "tag": "HLD · YouTube",
+              "id": "sd27k-w15-7"
+            },
+            {
+              "type": "build",
+              "text": "Small design, Google Drive: outline and diagram only. Reuse the upload path",
+              "hours": 1,
+              "tag": "HLD · File storage",
+              "id": "sd27k-w15-8"
+            },
+            {
+              "type": "revise",
+              "text": "Explain YouTube aloud in simple words, without notes",
+              "hours": 0.5,
+              "tag": "HLD · Recall",
+              "id": "sd27k-w15-9"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "HLD · Catch-up",
+              "id": "sd27k-w15-10"
+            },
+            {
+              "type": "milestone",
+              "text": "You can draw the path of a video from upload to a viewer.",
+              "id": "sd27k-w15-11"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 16,
+      "title": "LLD: Composite, Adapter, Facade → Splitwise",
+      "tracks": {
+        "sd": {
+          "title": "LLD: Composite, Adapter, Facade → Splitwise",
+          "focus": "Structural patterns in small examples, then a very common machine coding question, without a timer.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "Composite: folders and files treated the same way",
+              "hours": 1,
+              "tag": "LLD · Composite",
+              "id": "sd27k-w16-1"
+            },
+            {
+              "type": "learn",
+              "text": "Adapter and Facade: wrap Razorpay and Stripe behind one simple interface",
+              "hours": 1,
+              "tag": "LLD · Adapter, Facade",
+              "id": "sd27k-w16-2"
+            },
+            {
+              "type": "build",
+              "text": "Splitwise: requirements and class diagram. Users, groups, expenses, balances.",
+              "hours": 1.5,
+              "tag": "LLD · Splitwise",
+              "id": "sd27k-w16-3"
+            },
+            {
+              "type": "build",
+              "text": "Splitwise: code the main flow in Java. Strategy for equal, exact and percent splits",
+              "hours": 2.5,
+              "tag": "LLD · Splitwise",
+              "id": "sd27k-w16-4"
+            },
+            {
+              "type": "build",
+              "text": "Splitwise: finish the code. Show who owes whom",
+              "hours": 1,
+              "tag": "LLD · Splitwise",
+              "id": "sd27k-w16-5"
+            },
+            {
+              "type": "build",
+              "text": "Splitwise: test it and tidy up. Percent not adding to 100, rounding, one person paying for all",
+              "hours": 1,
+              "tag": "LLD · Splitwise",
+              "id": "sd27k-w16-6"
+            },
+            {
+              "type": "build",
+              "text": "Tiny file system: folders, files and total size, using Composite",
+              "hours": 1,
+              "tag": "LLD · Composite",
+              "id": "sd27k-w16-7"
+            },
+            {
+              "type": "revise",
+              "text": "Compare your Splitwise with one good solution, then say aloud the main thing you would change and why",
+              "hours": 0.5,
+              "tag": "LLD · Compare",
+              "id": "sd27k-w16-8"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "LLD · Catch-up",
+              "id": "sd27k-w16-9"
+            },
+            {
+              "type": "stretch",
+              "text": "Optional: simplify debts",
+              "id": "sd27k-w16-10"
+            },
+            {
+              "type": "milestone",
+              "text": "Splitwise runs with three split types.",
+              "id": "sd27k-w16-11"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 17,
+      "title": "LLD: LRU and Proxy → LRU cache",
+      "tracks": {
+        "sd": {
+          "title": "LLD: LRU and Proxy → LRU cache",
+          "focus": "One design that is common in both DSA and LLD rounds.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "How an LRU cache works: HashMap plus doubly linked list, on paper",
+              "hours": 1,
+              "tag": "LLD · LRU cache",
+              "id": "sd27k-w17-1"
+            },
+            {
+              "type": "learn",
+              "text": "Proxy: a cache in front of a slow service, same interface",
+              "hours": 1,
+              "tag": "LLD · Proxy",
+              "id": "sd27k-w17-2"
+            },
+            {
+              "type": "build",
+              "text": "LRU cache: requirements and class diagram. Get, put, capacity.",
+              "hours": 1.5,
+              "tag": "LLD · LRU cache",
+              "id": "sd27k-w17-3"
+            },
+            {
+              "type": "build",
+              "text": "LRU cache: code the main flow in Java. Build it by hand, without LinkedHashMap",
+              "hours": 2.5,
+              "tag": "LLD · LRU cache",
+              "id": "sd27k-w17-4"
+            },
+            {
+              "type": "build",
+              "text": "LRU cache: finish the code. Make it thread-safe with one lock, then add the caching Proxy",
+              "hours": 1,
+              "tag": "LLD · LRU cache",
+              "id": "sd27k-w17-5"
+            },
+            {
+              "type": "build",
+              "text": "LRU cache: test it and tidy up. Eviction order, updating an existing key, many threads",
+              "hours": 1,
+              "tag": "LLD · LRU cache",
+              "id": "sd27k-w17-6"
+            },
+            {
+              "type": "build",
+              "text": "Token bucket rate limiter in Java: one class, one test. You designed it in week 2",
+              "hours": 1,
+              "tag": "LLD · Rate limiter",
+              "id": "sd27k-w17-7"
+            },
+            {
+              "type": "revise",
+              "text": "Compare your LRU cache with one good solution, then say aloud the main thing you would change and why",
+              "hours": 0.5,
+              "tag": "LLD · Compare",
+              "id": "sd27k-w17-8"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "LLD · Catch-up",
+              "id": "sd27k-w17-9"
+            },
+            {
+              "type": "milestone",
+              "text": "You can write an LRU cache from a blank file and explain why each operation is O(1).",
+              "id": "sd27k-w17-10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 18,
+      "title": "Mixed: Catch-up 2 + first mocks",
+      "tracks": {
+        "sd": {
+          "title": "Mixed: Catch-up 2 + first mocks",
+          "focus": "No new topics. Catch up, then find out what is weak while there is still time to fix it.",
+          "items": [
+            {
+              "type": "revise",
+              "text": "List what is unfinished or still confusing from weeks 10 to 17, and pick the top three",
+              "hours": 1,
+              "tag": "Mixed · Catch-up",
+              "id": "sd27k-w18-1"
+            },
+            {
+              "type": "revise",
+              "text": "Finish or relearn your top three",
+              "hours": 2.5,
+              "tag": "Mixed · Catch-up",
+              "id": "sd27k-w18-2"
+            },
+            {
+              "type": "build",
+              "text": "Machine coding, 2h then 30 min review: Cab booking (Uber). Riders, drivers, trips, fare. Get one full trip running first",
+              "hours": 2.5,
+              "tag": "Mixed · Machine coding",
+              "id": "sd27k-w18-3"
+            },
+            {
+              "type": "revise",
+              "text": "HLD mock, 45 min aloud: any design you have already done",
+              "hours": 1,
+              "tag": "Mixed · Mock",
+              "id": "sd27k-w18-4"
+            },
+            {
+              "type": "revise",
+              "text": "Review the mock: write your two weakest steps and one fix for each",
+              "hours": 1,
+              "tag": "Mixed · Mock",
+              "id": "sd27k-w18-5"
+            },
+            {
+              "type": "build",
+              "text": "Small in-memory message queue: one topic, two consumers, each keeping its own position. Reuse your week 12 threads",
+              "hours": 1,
+              "tag": "Mixed · Message queue",
+              "id": "sd27k-w18-6"
+            },
+            {
+              "type": "revise",
+              "text": "Rest or catch-up",
+              "hours": 1,
+              "tag": "Mixed · Catch-up",
+              "id": "sd27k-w18-7"
+            },
+            {
+              "type": "milestone",
+              "text": "You know your two weakest HLD steps, and one full trip runs in your cab booking code.",
+              "id": "sd27k-w18-8"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 19,
+      "title": "HLD: Location and services → Uber",
+      "tracks": {
+        "sd": {
+          "title": "HLD: Location and services → Uber",
+          "focus": "Find what is near, and split a system into services sensibly.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "Finding nearby things: geohash, the idea only",
+              "hours": 1,
+              "tag": "HLD · Location",
+              "id": "sd27k-w19-1"
+            },
+            {
+              "type": "learn",
+              "text": "Live locations: drivers sending updates every few seconds",
+              "hours": 1,
+              "tag": "HLD · Location",
+              "id": "sd27k-w19-2"
+            },
+            {
+              "type": "learn",
+              "text": "L15 Microservices and API gateway, and when one app is enough",
+              "hours": 1,
+              "tag": "HLD · Services",
+              "ref": "L15",
+              "id": "sd27k-w19-3"
+            },
+            {
+              "type": "build",
+              "text": "Uber: write the requirements and rough numbers yourself. Request a ride, find a driver, track the trip.",
+              "hours": 0.5,
+              "tag": "HLD · Uber",
+              "id": "sd27k-w19-4"
+            },
+            {
+              "type": "build",
+              "text": "Uber: design it yourself on paper. APIs, tables, diagram, then matching a rider with a nearby driver",
+              "hours": 2.5,
+              "tag": "HLD · Uber",
+              "id": "sd27k-w19-5"
+            },
+            {
+              "type": "build",
+              "text": "Uber, one closer look: how two riders are kept from getting the same driver",
+              "hours": 1,
+              "tag": "HLD · Uber",
+              "id": "sd27k-w19-6"
+            },
+            {
+              "type": "build",
+              "text": "Uber: compare with a good write-up, fix your diagram, write a one-page summary",
+              "hours": 1,
+              "tag": "HLD · Uber",
+              "id": "sd27k-w19-7"
+            },
+            {
+              "type": "build",
+              "text": "Small design, Swiggy: outline and diagram only. What can you reuse from Uber?",
+              "hours": 1,
+              "tag": "HLD · Food delivery",
+              "id": "sd27k-w19-8"
+            },
+            {
+              "type": "revise",
+              "text": "Explain Uber aloud in simple words, without notes",
+              "hours": 0.5,
+              "tag": "HLD · Recall",
+              "id": "sd27k-w19-9"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "HLD · Catch-up",
+              "id": "sd27k-w19-10"
+            },
+            {
+              "type": "milestone",
+              "text": "You can explain how a nearby driver is found without checking every driver.",
+              "id": "sd27k-w19-11"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 20,
+      "title": "HLD: Payments → Payment system",
+      "tracks": {
+        "sd": {
+          "title": "HLD: Payments → Payment system",
+          "focus": "Money must never be lost or charged twice. This week is about how.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "Payments: idempotency keys, payment states, provider callbacks",
+              "hours": 1,
+              "tag": "HLD · Payments",
+              "id": "sd27k-w20-1"
+            },
+            {
+              "type": "learn",
+              "text": "L18 Transactions across services: saga (undo steps) and outbox",
+              "hours": 1,
+              "tag": "HLD · Transactions",
+              "ref": "L18",
+              "id": "sd27k-w20-2"
+            },
+            {
+              "type": "learn",
+              "text": "A simple ledger, and checking it daily against the provider",
+              "hours": 1,
+              "tag": "HLD · Payments",
+              "id": "sd27k-w20-3"
+            },
+            {
+              "type": "build",
+              "text": "Payment system: write the requirements and rough numbers yourself. A customer pays a merchant by UPI or card.",
+              "hours": 0.5,
+              "tag": "HLD · Payment system",
+              "id": "sd27k-w20-4"
+            },
+            {
+              "type": "build",
+              "text": "Payment system: design it yourself on paper. APIs, tables, diagram, then retries without charging twice",
+              "hours": 2.5,
+              "tag": "HLD · Payment system",
+              "id": "sd27k-w20-5"
+            },
+            {
+              "type": "build",
+              "text": "Payment system, one closer look: what happens when the provider never replies",
+              "hours": 1,
+              "tag": "HLD · Payment system",
+              "id": "sd27k-w20-6"
+            },
+            {
+              "type": "build",
+              "text": "Payment system: compare with a good write-up, fix your diagram, write a one-page summary",
+              "hours": 1,
+              "tag": "HLD · Payment system",
+              "id": "sd27k-w20-7"
+            },
+            {
+              "type": "build",
+              "text": "Small design, e-commerce like Amazon: one rough diagram of product page, cart, stock and checkout. Go deeper only on checkout: list the undo for each step",
+              "hours": 1,
+              "tag": "HLD · E-commerce",
+              "id": "sd27k-w20-8"
+            },
+            {
+              "type": "revise",
+              "text": "Explain Payment system aloud in simple words, without notes",
+              "hours": 0.5,
+              "tag": "HLD · Recall",
+              "id": "sd27k-w20-9"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "HLD · Catch-up",
+              "id": "sd27k-w20-10"
+            },
+            {
+              "type": "milestone",
+              "text": "You can explain why a retried payment is charged only once.",
+              "id": "sd27k-w20-11"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 21,
+      "title": "LLD: Command and Memento → Elevator",
+      "tracks": {
+        "sd": {
+          "title": "LLD: Command and Memento → Elevator",
+          "focus": "The last two patterns you need in practice, then a classic design.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "Command and Memento: actions as objects, and undo",
+              "hours": 1,
+              "tag": "LLD · Command, Memento",
+              "id": "sd27k-w21-1"
+            },
+            {
+              "type": "learn",
+              "text": "Template Method, using Chess: sketch the piece classes, then write one turn as fixed steps",
+              "hours": 1,
+              "tag": "LLD · Template Method, Chess",
+              "id": "sd27k-w21-2"
+            },
+            {
+              "type": "build",
+              "text": "Elevator: requirements and class diagram. One lift first: requests, direction, doors.",
+              "hours": 1.5,
+              "tag": "LLD · Elevator",
+              "id": "sd27k-w21-3"
+            },
+            {
+              "type": "build",
+              "text": "Elevator: code the main flow in Java. State for the lift, Strategy for choosing the next floor",
+              "hours": 2.5,
+              "tag": "LLD · Elevator",
+              "id": "sd27k-w21-4"
+            },
+            {
+              "type": "build",
+              "text": "Elevator: finish the code. Add a second lift",
+              "hours": 1,
+              "tag": "LLD · Elevator",
+              "id": "sd27k-w21-5"
+            },
+            {
+              "type": "build",
+              "text": "Elevator: test it and tidy up. Requests above and below, same floor, no requests",
+              "hours": 1,
+              "tag": "LLD · Elevator",
+              "id": "sd27k-w21-6"
+            },
+            {
+              "type": "build",
+              "text": "Tiny text editor: type, delete, undo and redo with Command",
+              "hours": 1,
+              "tag": "LLD · Command",
+              "id": "sd27k-w21-7"
+            },
+            {
+              "type": "revise",
+              "text": "Compare your Elevator with one good solution, then say aloud the main thing you would change and why",
+              "hours": 0.5,
+              "tag": "LLD · Compare",
+              "id": "sd27k-w21-8"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "LLD · Catch-up",
+              "id": "sd27k-w21-9"
+            },
+            {
+              "type": "milestone",
+              "text": "Elevator works with two lifts, and undo works in the text editor.",
+              "id": "sd27k-w21-10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 22,
+      "title": "LLD: Machine coding structure → Inventory Management",
+      "tracks": {
+        "sd": {
+          "title": "LLD: Machine coding structure → Inventory Management",
+          "focus": "How to lay out code so that adding a requirement is easy.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "Repository, service layer, passing dependencies through constructors, Null Object",
+              "hours": 1,
+              "tag": "LLD · Code structure",
+              "id": "sd27k-w22-1"
+            },
+            {
+              "type": "learn",
+              "text": "Better tests: swap real storage for in-memory storage, and decide what is worth testing",
+              "hours": 1,
+              "tag": "LLD · Testing",
+              "id": "sd27k-w22-2"
+            },
+            {
+              "type": "build",
+              "text": "Inventory Management: requirements and class diagram. Products, warehouses, stock in and out, reserve for an order.",
+              "hours": 1.5,
+              "tag": "LLD · Inventory Management",
+              "id": "sd27k-w22-3"
+            },
+            {
+              "type": "build",
+              "text": "Inventory Management: code the main flow in Java. Services with repositories behind interfaces",
+              "hours": 2.5,
+              "tag": "LLD · Inventory Management",
+              "id": "sd27k-w22-4"
+            },
+            {
+              "type": "build",
+              "text": "Inventory Management: finish the code. Strategy for choosing a warehouse, Observer for low-stock alerts",
+              "hours": 1,
+              "tag": "LLD · Inventory Management",
+              "id": "sd27k-w22-5"
+            },
+            {
+              "type": "build",
+              "text": "Inventory Management: test it and tidy up. Not enough stock, a cancelled reservation, two orders for the last item",
+              "hours": 1,
+              "tag": "LLD · Inventory Management",
+              "id": "sd27k-w22-6"
+            },
+            {
+              "type": "build",
+              "text": "Small LLM client in Java: one interface, two fake providers with Adapter, a retry, and a switch to the second when the first fails",
+              "hours": 1,
+              "tag": "LLD · AI client",
+              "id": "sd27k-w22-7"
+            },
+            {
+              "type": "revise",
+              "text": "Compare your Inventory Management with one good solution, then say aloud the main thing you would change and why",
+              "hours": 0.5,
+              "tag": "LLD · Compare",
+              "id": "sd27k-w22-8"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "LLD · Catch-up",
+              "id": "sd27k-w22-9"
+            },
+            {
+              "type": "stretch",
+              "text": "Optional: code the full Chess game from your week 21 sketch",
+              "id": "sd27k-w22-10"
+            },
+            {
+              "type": "milestone",
+              "text": "You can add a new warehouse rule without editing the stock service.",
+              "id": "sd27k-w22-11"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 23,
+      "title": "HLD: Startup systems → Multi-tenant SaaS",
+      "tracks": {
+        "sd": {
+          "title": "HLD: Startup systems → Multi-tenant SaaS",
+          "focus": "The kind of system funded startups ask about, at a modest size.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "L20 Security: login, roles, sessions vs JWT, OAuth, password hashing",
+              "hours": 1,
+              "tag": "HLD · Security",
+              "ref": "L20",
+              "id": "sd27k-w23-1"
+            },
+            {
+              "type": "learn",
+              "text": "Many companies in one app: tenant_id on every table, and keeping data apart",
+              "hours": 1,
+              "tag": "HLD · Multi-tenancy",
+              "id": "sd27k-w23-2"
+            },
+            {
+              "type": "learn",
+              "text": "Knowing it works: logs, metrics, traces and alerts",
+              "hours": 1,
+              "tag": "HLD · Observability",
+              "ref": "L19",
+              "id": "sd27k-w23-3"
+            },
+            {
+              "type": "build",
+              "text": "Multi-tenant SaaS: write the requirements and rough numbers yourself. A helpdesk tool for 5,000 companies.",
+              "hours": 0.5,
+              "tag": "HLD · Multi-tenant SaaS",
+              "id": "sd27k-w23-4"
+            },
+            {
+              "type": "build",
+              "text": "Multi-tenant SaaS: design it yourself on paper. APIs, tables, diagram, then roles, tenant isolation, per-company limits",
+              "hours": 2.5,
+              "tag": "HLD · Multi-tenant SaaS",
+              "id": "sd27k-w23-5"
+            },
+            {
+              "type": "build",
+              "text": "Multi-tenant SaaS, one closer look: what happens when one huge company slows everyone down",
+              "hours": 1,
+              "tag": "HLD · Multi-tenant SaaS",
+              "id": "sd27k-w23-6"
+            },
+            {
+              "type": "build",
+              "text": "Multi-tenant SaaS: compare with a good write-up, fix your diagram, write a one-page summary",
+              "hours": 1,
+              "tag": "HLD · Multi-tenant SaaS",
+              "id": "sd27k-w23-7"
+            },
+            {
+              "type": "build",
+              "text": "Small design, background jobs for slow AI work such as writing a long report: queue, progress, retries, and no job run by two workers at once",
+              "hours": 1,
+              "tag": "HLD · Background jobs",
+              "id": "sd27k-w23-8"
+            },
+            {
+              "type": "revise",
+              "text": "Explain Multi-tenant SaaS aloud in simple words, without notes",
+              "hours": 0.5,
+              "tag": "HLD · Recall",
+              "id": "sd27k-w23-9"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "HLD · Catch-up",
+              "id": "sd27k-w23-10"
+            },
+            {
+              "type": "milestone",
+              "text": "You can explain how one company never sees another's data.",
+              "id": "sd27k-w23-11"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 24,
+      "title": "HLD: AI systems 1: RAG and agents → LLM chat app",
+      "tracks": {
+        "sd": {
+          "title": "HLD: AI systems 1: RAG and agents → LLM chat app",
+          "focus": "The first of two AI weeks. What an AI feature needs around it, with no machine learning maths.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "LLMs in production: streaming, cost, caching, usage limits, switching provider",
+              "hours": 1,
+              "tag": "HLD · AI systems",
+              "id": "sd27k-w24-1"
+            },
+            {
+              "type": "learn",
+              "text": "Embeddings and RAG: find the right documents, then ask the model",
+              "hours": 1,
+              "tag": "HLD · AI systems",
+              "id": "sd27k-w24-2"
+            },
+            {
+              "type": "learn",
+              "text": "Agents and tool calling: the model picks a function, your code runs it, the result goes back",
+              "hours": 1,
+              "tag": "HLD · AI systems",
+              "id": "sd27k-w24-3"
+            },
+            {
+              "type": "build",
+              "text": "LLM chat app: write the requirements and rough numbers yourself. Chat with streaming replies and saved history.",
+              "hours": 0.5,
+              "tag": "HLD · LLM chat app",
+              "id": "sd27k-w24-4"
+            },
+            {
+              "type": "build",
+              "text": "LLM chat app: design it yourself on paper. APIs, tables, diagram, then the streaming path, history and per-user limits",
+              "hours": 2.5,
+              "tag": "HLD · LLM chat app",
+              "id": "sd27k-w24-5"
+            },
+            {
+              "type": "build",
+              "text": "LLM chat app, one closer look: what the user sees when the AI provider is down",
+              "hours": 1,
+              "tag": "HLD · LLM chat app",
+              "id": "sd27k-w24-6"
+            },
+            {
+              "type": "build",
+              "text": "LLM chat app: compare with a good write-up, fix your diagram, write a one-page summary",
+              "hours": 1,
+              "tag": "HLD · LLM chat app",
+              "id": "sd27k-w24-7"
+            },
+            {
+              "type": "build",
+              "text": "Small design, Q&A over company documents: outline and diagram. How do you respect permissions? You build a small version next week",
+              "hours": 1,
+              "tag": "HLD · RAG",
+              "id": "sd27k-w24-8"
+            },
+            {
+              "type": "revise",
+              "text": "Explain LLM chat app aloud in simple words, without notes",
+              "hours": 0.5,
+              "tag": "HLD · Recall",
+              "id": "sd27k-w24-9"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "HLD · Catch-up",
+              "id": "sd27k-w24-10"
+            },
+            {
+              "type": "milestone",
+              "text": "You can explain RAG and tool calling in a few sentences each, and how you would control cost.",
+              "id": "sd27k-w24-11"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 25,
+      "title": "HLD: AI systems 2: agentic workflows and governance → AI support agent",
+      "tracks": {
+        "sd": {
+          "title": "HLD: AI systems 2: agentic workflows and governance → AI support agent",
+          "focus": "The second AI week. Design an agentic workflow with an orchestrator, keep it safe, and build a small AI feature yourself.",
+          "items": [
+            {
+              "type": "learn",
+              "text": "Agentic workflows: fixed steps vs a free agent, an orchestrator that hands work to other agents, saved progress, retries",
+              "hours": 1,
+              "tag": "HLD · Agentic workflows",
+              "id": "sd27k-w25-1"
+            },
+            {
+              "type": "learn",
+              "text": "AI governance and guardrails: checks before and after the model, prompt injection, private data, tool permissions, human approval, audit log",
+              "hours": 1,
+              "tag": "HLD · AI governance",
+              "id": "sd27k-w25-2"
+            },
+            {
+              "type": "build",
+              "text": "AI support agent for your week 23 helpdesk: requirements and diagram. An orchestrator sends each request to the right part: help articles, order lookup, refunds, or a person",
+              "hours": 1.5,
+              "tag": "HLD · AI support agent",
+              "id": "sd27k-w25-3"
+            },
+            {
+              "type": "build",
+              "text": "Build, 2h then 30 min review: an 'ask my documents' API in your daily stack. Split a few files, find the closest parts, answer with the source, say 'I don't know' when nothing fits",
+              "hours": 2.5,
+              "tag": "HLD · AI build",
+              "id": "sd27k-w25-4"
+            },
+            {
+              "type": "build",
+              "text": "AI support agent, one closer look: guardrails. Which actions need approval, limits on steps and cost, what the audit log records, and how it resumes when a step fails",
+              "hours": 1,
+              "tag": "HLD · AI support agent",
+              "id": "sd27k-w25-5"
+            },
+            {
+              "type": "build",
+              "text": "AI support agent: compare with a good write-up, fix your diagram, write a one-page summary",
+              "hours": 1,
+              "tag": "HLD · AI support agent",
+              "id": "sd27k-w25-6"
+            },
+            {
+              "type": "build",
+              "text": "Test your documents API: 10 questions with expected answers, plus one that tries to trick it. Score it, change one thing, score it again",
+              "hours": 1,
+              "tag": "HLD · AI build",
+              "id": "sd27k-w25-7"
+            },
+            {
+              "type": "revise",
+              "text": "Explain the AI support agent aloud in simple words, without notes",
+              "hours": 0.5,
+              "tag": "HLD · Recall",
+              "id": "sd27k-w25-8"
+            },
+            {
+              "type": "revise",
+              "text": "Catch-up: finish anything left from this week. Nothing left? Rest",
+              "hours": 0.5,
+              "tag": "HLD · Catch-up",
+              "id": "sd27k-w25-9"
+            },
+            {
+              "type": "milestone",
+              "text": "Your documents API answers with a source, and you can draw an orchestrator workflow and explain the guardrails around it.",
+              "id": "sd27k-w25-10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 26,
+      "title": "Mixed: Robust AI system, your work and final mocks (6 days)",
+      "tracks": {
+        "sd": {
+          "title": "Mixed: Robust AI system, your work and final mocks (6 days)",
+          "focus": "Bring everything together in one robust AI system, explain a real system from your job, and test yourself once in each format.",
+          "items": [
+            {
+              "type": "build",
+              "text": "Robust AI system, outline and diagram: an AI code review tool for GitHub pull requests, used by 1,000 companies. Webhooks in, a queue, very large changes, wrong comments, a provider outage, cost per company, private code kept apart, an audit log",
+              "hours": 1,
+              "tag": "Mixed · Robust AI system",
+              "id": "sd27k-w26-1"
+            },
+            {
+              "type": "build",
+              "text": "One system from your job: diagram, the problem, three decisions, what you would change",
+              "hours": 1.5,
+              "tag": "Mixed · Own work",
+              "id": "sd27k-w26-2"
+            },
+            {
+              "type": "revise",
+              "text": "HLD mock, 45 min aloud: a key-value store like Redis. Use what you know about caching, sharding and replication",
+              "hours": 1,
+              "tag": "Mixed · Mock",
+              "id": "sd27k-w26-3"
+            },
+            {
+              "type": "build",
+              "text": "Machine coding, 2h then 30 min review: Calendar. Events, invites, clash check",
+              "hours": 2.5,
+              "tag": "Mixed · Machine coding",
+              "id": "sd27k-w26-4"
+            },
+            {
+              "type": "revise",
+              "text": "Take the weaker of the two mocks and redo only the part that went wrong",
+              "hours": 1,
+              "tag": "Mixed · Mock",
+              "id": "sd27k-w26-5"
+            },
+            {
+              "type": "revise",
+              "text": "One-page revision sheet: HLD topics and the nine main patterns, each with the design you used it in",
+              "hours": 1,
+              "tag": "Mixed · Revision",
+              "id": "sd27k-w26-6"
+            },
+            {
+              "type": "revise",
+              "text": "Tell your work system aloud in 10 minutes, then write a light routine for July onwards",
+              "hours": 1,
+              "tag": "Mixed · Own work",
+              "id": "sd27k-w26-7"
+            },
+            {
+              "type": "milestone",
+              "text": "You can explain how the AI code review tool keeps working when a part fails, present one system from your job, and you have finished one unseen HLD mock and one unseen coding round.",
+              "id": "sd27k-w26-8"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
