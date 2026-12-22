@@ -35,6 +35,8 @@ If the lesson file for today already exists, teach from it. Don't make me read i
 5. Commit as "Week N: topic". Push it the way this session allows. If that is a pull request, give me the link and tell me to merge it before the next class.
 6. Update the online class page (below), then tell me in three lines: what I learned, what is still weak, and what is next.
 
+Commit and push every saved change to this repo without asking, not only at the end of class. Pull first, never force-push, and tell me if a push fails.
+
 Other things I may say:
 
 - **"note this"**: add it to today's lesson file.
